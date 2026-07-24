@@ -3,34 +3,55 @@ import { motion } from "framer-motion";
 export default function StatCard({
     title,
     value,
-    color,
 }) {
 
     return (
 
         <motion.div
 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
 
             animate={{ opacity: 1, y: 0 }}
 
-            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.25 }}
 
-            className={`rounded-2xl p-6 shadow-lg ${color}`}
+            whileHover={{
+                y: -2,
+            }}
+
+            className="border border-[#8a9aad] bg-white"
 
         >
 
-            <h3 className="text-lg opacity-80">
+            {/* Header */}
 
-                {title}
+            <div className="h-8 flex items-center px-3 border-b border-[#9fb0c3] bg-gradient-to-b from-[#f7f8fa] to-[#d9e1eb]">
 
-            </h3>
+                <span className="text-[12px] font-bold text-[#24486f]">
 
-            <h1 className="text-5xl font-bold mt-4">
+                    {title}
 
-                {value}
+                </span>
 
-            </h1>
+            </div>
+
+            {/* Value */}
+
+            <div className="py-8 flex flex-col items-center justify-center">
+
+                <div className="text-5xl font-bold text-[#205a9c]">
+
+                    {value}
+
+                </div>
+
+                <div className="mt-3 text-[11px] uppercase tracking-wider text-gray-500">
+
+                    Current Total
+
+                </div>
+
+            </div>
 
         </motion.div>
 

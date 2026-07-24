@@ -1,9 +1,6 @@
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
-
 from app.models.student import Student
-
-
 def create_student(
     db: Session,
     data,
@@ -13,7 +10,6 @@ def create_student(
         **data.model_dump(),
         teacher_id=teacher_id,
     )
-
     db.add(student)
     db.commit()
     db.refresh(student)

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Layout from "../../components/Layout";
 
 import {
     getAttendance,
@@ -54,6 +55,8 @@ export default function Attendance() {
 
     async function remove(id) {
 
+        if (!confirm("Delete this attendance record?")) return;
+
         await deleteAttendance(id);
 
         loadData();
@@ -62,126 +65,246 @@ export default function Attendance() {
 
     return (
 
-        <div className="min-h-screen bg-slate-950 text-white p-10">
+        <Layout>
 
-            <h1 className="text-4xl font-bold mb-8">
-                Attendance
-            </h1>
+            <div className="min-h-screen bg-[#dfe6ee] p-4 text-[#222]">
 
-            <form
-                onSubmit={handleSubmit}
-                className="grid grid-cols-4 gap-4 mb-10"
-            >
+                <div className="border border-[#9aa8b6] bg-[#f4f4f4]">
 
-                <select
-                    value={form.student_id}
-                    onChange={(e)=>
-                        setForm({
-                            ...form,
-                            student_id:e.target.value,
-                        })
-                    }
-                    className="bg-slate-900 p-3 rounded"
-                >
+                    <div className="h-8 bg-gradient-to-b from-[#4d93d1] to-[#2f6ea8] border-b border-[#2a5d8b] flex items-center px-3">
 
-                    <option value="">Student</option>
+                        <span className="text-white text-sm font-semibold">
 
-                    {students.map(student => (
+                            Attendance Management
 
-                        <option
-                            key={student.id}
-                            value={student.id}
-                        >
-                            {student.first_name} {student.last_name}
-                        </option>
+                        </span>
 
-                    ))}
+                    </div>
 
-                </select>
+                    <div className="p-4 text-sm">
 
-                <input
-                    type="date"
-                    className="bg-slate-900 p-3 rounded"
-                    value={form.date}
-                    onChange={(e)=>
-                        setForm({
-                            ...form,
-                            date:e.target.value,
-                        })
-                    }
-                />
+                        Record and manage student attendance.
 
-                <select
-                    className="bg-slate-900 p-3 rounded"
-                    value={form.status}
-                    onChange={(e)=>
-                        setForm({
-                            ...form,
-                            status:e.target.value,
-                        })
-                    }
-                >
-                    <option>Present</option>
-                    <option>Absent</option>
-                    <option>Late</option>
-                </select>
+                    </div>
 
-                <button
-                    className="bg-cyan-600 rounded"
-                >
-                    Save
-                </button>
+                </div>
 
-            </form>
+                <div className="mt-4 border border-[#9aa8b6] bg-[#f4f4f4]">
 
-            <table className="w-full">
+                    <div className="bg-[#d7e2ec] border-b border-[#9aa8b6] px-3 py-2 font-semibold text-sm">
 
-                <thead>
+                        Add Attendance
 
-                    <tr className="border-b border-slate-700">
+                    </div>
 
-                        <th>Student ID</th>
-                        <th>Date</th>
-                        <th>Status</th>
-                        <th></th>
+                    <form
+                        onSubmit={handleSubmit}
+                        className="grid grid-cols-4 gap-3 p-4"
+                    >
 
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {attendance.map(record => (
-
-                        <tr
-                            key={record.id}
-                            className="border-b border-slate-800"
+                        <select
+                            value={form.student_id}
+                            onChange={(e)=>
+                                setForm({
+                                    ...form,
+                                    student_id:e.target.value,
+                                })
+                            }
+                            className="h-8 px-2 border border-[#7f9db9] bg-white text-sm"
                         >
 
-                            <td>{record.student_id}</td>
-                            <td>{record.date}</td>
-                            <td>{record.status}</td>
+                            <option value="">
+                                Select Student
+                            </option>
 
-                            <td>
+                            {students.map(student => (
 
-                                <button
-                                    onClick={() => remove(record.id)}
-                                    className="bg-red-600 px-3 py-2 rounded"
+                                <option
+                                    key={student.id}
+                                    value={student.id}
                                 >
-                                    Delete
-                                </button>
 
-                            </td>
+                                    {student.first_name} {student.last_name}
 
-                        </tr>
+                                </option>
 
-                    ))}
+                            ))}
 
-                </tbody>
+                        </select>
 
-            </table>
+                        <input
+                            type="date"
+                            value={form.date}
+                            onChange={(e)=>
+                                setForm({
+                                    ...form,
+                                    date:e.target.value,
+                                })
+                            }
+                            className="h-8 px-2 border border-[#7f9db9] bg-white text-sm"
+                        />
 
-        </div>
+                        <select
+                            value={form.status}
+                            onChange={(e)=>
+                                setForm({
+                                    ...form,
+                                    status:e.target.value,
+                                })
+                            }
+                            className="h-8 px-2 border border-[#7f9db9] bg-white text-sm"
+                        >
+
+                            <option>
+                                Present
+                            </option>
+
+                            <option>
+                                Absent
+                            </option>
+
+                            <option>
+                                Late
+                            </option>
+
+                        </select>
+
+                        <button
+                            className="h-8 border border-gray-500 bg-[#ececec] hover:bg-[#dcdcdc] text-sm"
+                        >
+
+                            Save Attendance
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div className="mt-4 border border-[#9aa8b6] bg-white">
+
+                    <div className="bg-[#d7e2ec] border-b border-[#9aa8b6] px-3 py-2 font-semibold text-sm">
+
+                        Attendance Records
+
+                    </div>
+
+                    <table className="w-full text-sm border-collapse">
+
+                        <thead className="bg-[#e6edf4]">
+
+                            <tr>
+
+                                <th className="border border-[#c4ccd4] px-3 py-2 text-left">
+
+                                    Student
+
+                                </th>
+
+                                <th className="border border-[#c4ccd4] px-3 py-2 text-left">
+
+                                    Date
+
+                                </th>
+
+                                <th className="border border-[#c4ccd4] px-3 py-2 text-left">
+
+                                    Status
+
+                                </th>
+
+                                <th className="border border-[#c4ccd4] px-3 py-2 text-center">
+
+                                    Action
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {attendance.length === 0 ? (
+
+                                <tr>
+
+                                    <td
+                                        colSpan={4}
+                                        className="border border-[#d6d6d6] py-8 text-center text-gray-500"
+                                    >
+
+                                        No attendance records found.
+
+                                    </td>
+
+                                </tr>
+
+                            ) : (
+
+                                attendance.map(record => {
+
+                                    const student = students.find(
+                                        s => s.id === record.student_id
+                                    );
+
+                                    return (
+
+                                        <tr
+                                            key={record.id}
+                                            className="hover:bg-[#eef5fb]"
+                                        >
+
+                                            <td className="border border-[#d6d6d6] px-3 py-2">
+
+                                                {student
+                                                    ? `${student.first_name} ${student.last_name}`
+                                                    : record.student_id}
+
+                                            </td>
+
+                                            <td className="border border-[#d6d6d6] px-3 py-2">
+
+                                                {record.date}
+
+                                            </td>
+
+                                            <td className="border border-[#d6d6d6] px-3 py-2">
+
+                                                {record.status}
+
+                                            </td>
+
+                                            <td className="border border-[#d6d6d6] px-3 py-2 text-center">
+
+                                                <button
+                                                    onClick={() => remove(record.id)}
+                                                    className="h-7 px-3 border border-gray-500 bg-[#ececec] hover:bg-[#dcdcdc] text-sm"
+                                                >
+
+                                                    Delete
+
+                                                </button>
+
+                                            </td>
+
+                                        </tr>
+
+                                    );
+
+                                })
+
+                            )}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </Layout>
 
     );
 

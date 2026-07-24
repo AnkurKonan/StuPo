@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Layout from "../../components/Layout";
+import { GraduationCap } from "lucide-react";
 import { register } from "../../api/auth";
 
 export default function Register() {
@@ -40,73 +40,152 @@ export default function Register() {
 
     return (
 
-        <div className="min-h-screen bg-slate-950 flex justify-center items-center">
+        <div className="min-h-screen bg-[#d8dee8] flex items-center justify-center">
 
-            <div className="w-full max-w-md bg-slate-900 rounded-2xl p-8">
+            <div className="w-[460px] border border-[#8ea9c1] bg-[#f5f5f5] shadow">
 
-                <h1 className="text-4xl font-bold mb-8">
-                    Create Account
-                </h1>
+                <div className="h-10 bg-gradient-to-b from-[#4f93d2] to-[#2d6ea9] border-b border-[#1e4f7a] flex items-center px-4">
+
+                    <GraduationCap
+                        size={18}
+                        className="text-white"
+                    />
+
+                    <span className="ml-2 text-white text-sm font-semibold">
+
+                        StuPo Registration
+
+                    </span>
+
+                </div>
 
                 <form
                     onSubmit={handleSubmit}
-                    className="space-y-5"
+                    className="p-8"
                 >
 
-                    <input
-                        className="w-full p-3 rounded-lg bg-slate-800"
-                        placeholder="Full Name"
-                        onChange={(e)=>
-                            setForm({
-                                ...form,
-                                name:e.target.value
-                            })
-                        }
-                    />
+                    <table className="w-full">
 
-                    <input
-                        className="w-full p-3 rounded-lg bg-slate-800"
-                        placeholder="Email"
-                        onChange={(e)=>
-                            setForm({
-                                ...form,
-                                email:e.target.value
-                            })
-                        }
-                    />
+                        <tbody>
 
-                    <input
-                        type="password"
-                        className="w-full p-3 rounded-lg bg-slate-800"
-                        placeholder="Password"
-                        onChange={(e)=>
-                            setForm({
-                                ...form,
-                                password:e.target.value
-                            })
-                        }
-                    />
+                            <tr>
 
-                    <button
-                        className="w-full bg-cyan-500 py-3 rounded-lg"
-                    >
-                        Register
-                    </button>
+                                <td className="w-32 pb-4 text-sm font-medium text-gray-700">
+
+                                    Full Name
+
+                                </td>
+
+                                <td className="pb-4">
+
+                                    <input
+                                        type="text"
+                                        onChange={(e)=>
+                                            setForm({
+                                                ...form,
+                                                name: e.target.value,
+                                            })
+                                        }
+                                        className="w-full border border-[#7f9db9] bg-white px-2 py-1 text-sm outline-none"
+                                    />
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td className="pb-4 text-sm font-medium text-gray-700">
+
+                                    Email
+
+                                </td>
+
+                                <td className="pb-4">
+
+                                    <input
+                                        type="email"
+                                        onChange={(e)=>
+                                            setForm({
+                                                ...form,
+                                                email: e.target.value,
+                                            })
+                                        }
+                                        className="w-full border border-[#7f9db9] bg-white px-2 py-1 text-sm outline-none"
+                                    />
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td className="pb-4 text-sm font-medium text-gray-700">
+
+                                    Password
+
+                                </td>
+
+                                <td className="pb-4">
+
+                                    <input
+                                        type="password"
+                                        onChange={(e)=>
+                                            setForm({
+                                                ...form,
+                                                password: e.target.value,
+                                            })
+                                        }
+                                        className="w-full border border-[#7f9db9] bg-white px-2 py-1 text-sm outline-none"
+                                    />
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div className="flex justify-end gap-2 mt-6">
+
+                        <button
+                            type="button"
+                            onClick={() => navigate("/login")}
+                            className="px-5 py-1 border border-gray-500 bg-[#ececec] hover:bg-[#dddddd] text-sm"
+                        >
+
+                            Cancel
+
+                        </button>
+
+                        <button
+                            type="submit"
+                            className="px-5 py-1 border border-gray-500 bg-[#ececec] hover:bg-[#dddddd] text-sm"
+                        >
+
+                            Register
+
+                        </button>
+
+                    </div>
+
+                    <div className="border-t border-gray-300 mt-8 pt-4 text-center text-xs text-gray-600">
+
+                        Already have an account?
+
+                        <Link
+                            to="/login"
+                            className="ml-1 text-[#005a9c] underline"
+                        >
+
+                            Login
+
+                        </Link>
+
+                    </div>
 
                 </form>
-
-                <p className="mt-6 text-center">
-
-                    Already have an account?
-
-                    <Link
-                        className="text-cyan-400 ml-2"
-                        to="/login"
-                    >
-                        Login
-                    </Link>
-
-                </p>
 
             </div>
 

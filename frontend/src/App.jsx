@@ -6,13 +6,12 @@ import Login from "./pages/auth/Login";
 import Dashboard from "./pages/dashboard/Dashboard";
 
 import Students from "./pages/students/Students";
-import Subjects from "./pages/subjects/Subject";
+import Subjects from "./pages/subjects/subject";
 import Marks from "./pages/marks/Marks";
 import Attendance from "./pages/attendance/Attendance";
 import Exams from "./pages/exams/Exams";
 // import Analytics from "./pages/analytics/Analytics";
 import Timetable from "./pages/timetable/Timetable";
-
 import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {

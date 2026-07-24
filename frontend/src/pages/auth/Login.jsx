@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import Layout from "../../components/Layout";
+import { GraduationCap } from "lucide-react";
 
 import { login } from "../../api/auth";
 
@@ -43,77 +43,121 @@ export default function Login() {
 
     return (
 
-        <div className="min-h-screen bg-slate-950 flex justify-center items-center">
+        <div className="min-h-screen bg-[#d8dee8] flex items-center justify-center">
 
-            <div className="w-full max-w-md bg-slate-900 rounded-2xl p-8">
+            <div className="w-[430px] border border-[#8ea9c1] bg-[#f5f5f5] shadow">
 
-                <h1 className="text-4xl font-bold mb-8">
-                    Login
-                </h1>
+                <div className="h-10 bg-gradient-to-b from-[#4f93d2] to-[#2d6ea9] border-b border-[#1e4f7a] flex items-center px-4">
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="space-y-5"
-                >
-
-                    <input
-                        type="email"
-                        placeholder="Email"
-                        className="w-full p-3 rounded-lg bg-slate-800"
-
-                        onChange={(e)=>
-
-                            setForm({
-
-                                ...form,
-
-                                email:e.target.value,
-
-                            })
-
-                        }
-
+                    <GraduationCap
+                        size={18}
+                        className="text-white"
                     />
 
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        className="w-full p-3 rounded-lg bg-slate-800"
+                    <span className="ml-2 text-white font-semibold text-sm">
 
-                        onChange={(e)=>
+                        StuPo Login
 
-                            setForm({
+                    </span>
 
-                                ...form,
+                </div>
 
-                                password:e.target.value,
+                <div className="p-8">
 
-                            })
+                    <table className="w-full">
 
-                        }
+                        <tbody>
 
-                    />
+                            <tr>
 
-                    <button
-                        className="w-full bg-cyan-500 py-3 rounded-lg"
-                    >
-                        Login
-                    </button>
+                                <td className="w-28 text-sm font-medium text-gray-700 pb-4">
 
-                </form>
+                                    Email
 
-                <p className="mt-6 text-center">
+                                </td>
 
-                    Don't have an account?
+                                <td className="pb-4">
 
-                    <Link
-                        to="/"
-                        className="text-cyan-400 ml-2"
-                    >
-                        Register
-                    </Link>
+                                    <input
+                                        type="email"
+                                        value={form.email}
+                                        onChange={(e)=>
+                                            setForm({
+                                                ...form,
+                                                email:e.target.value,
+                                            })
+                                        }
+                                        className="w-full border border-[#7f9db9] bg-white px-2 py-1 text-sm outline-none"
+                                    />
 
-                </p>
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td className="text-sm font-medium text-gray-700 pb-4">
+
+                                    Password
+
+                                </td>
+
+                                <td className="pb-4">
+
+                                    <input
+                                        type="password"
+                                        value={form.password}
+                                        onChange={(e)=>
+                                            setForm({
+                                                ...form,
+                                                password:e.target.value,
+                                            })
+                                        }
+                                        className="w-full border border-[#7f9db9] bg-white px-2 py-1 text-sm outline-none"
+                                    />
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div className="flex justify-end gap-2 mt-4">
+
+                        <button
+                            onClick={() => navigate("/")}
+                            type="button"
+                            className="px-5 py-1 border border-gray-500 bg-[#ececec] hover:bg-[#dcdcdc] text-sm"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            onClick={handleSubmit}
+                            className="px-5 py-1 border border-gray-500 bg-[#ececec] hover:bg-[#dcdcdc] text-sm"
+                        >
+                            Login
+                        </button>
+
+                    </div>
+
+                    <div className="border-t border-gray-300 mt-8 pt-4 text-center text-xs text-gray-600">
+
+                        New Teacher?
+
+                        <Link
+                            to="/"
+                            className="text-[#005a9c] ml-1 underline"
+                        >
+                            Create Account
+                        </Link>
+
+                    </div>
+
+                </div>
 
             </div>
 
