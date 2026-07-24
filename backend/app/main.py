@@ -31,6 +31,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5178",
         "http://localhost:5179",
+        "https://stu-po.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
